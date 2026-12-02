@@ -1,0 +1,6 @@
+{
+  "name": "Sahil's Birthday — Memorable Imagination",
+  "description": "An interactive, cinematic birthday memory story crafted for Sahil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

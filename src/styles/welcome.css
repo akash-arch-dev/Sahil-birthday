@@ -1,0 +1,173 @@
+/* Welcome scene layout and reveal choreography styles */
+
+.welcome-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.5rem 4.5rem;
+  overflow: hidden;
+}
+
+.welcome-lockup {
+  position: relative;
+  z-index: 10;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-greeting-line {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  line-height: 1.55;
+  letter-spacing: 0.015em;
+  color: rgba(217, 222, 233, 0.88);
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 0 0.7rem 0;
+}
+
+.welcome-reveal-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.welcome-imagination-word {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.15rem, 4.1vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  will-change: opacity, transform, color, text-shadow;
+}
+
+/* Inline golden hairline bridging "imagination." and "Memorable Imagination" */
+.welcome-inline-rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(214, 185, 120, 0.25) 0%,
+    var(--color-gold-line) 50%,
+    rgba(214, 185, 120, 0.25) 100%
+  );
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.welcome-memorable-mask {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+  will-change: clip-path, opacity;
+}
+
+.welcome-memorable-text {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.95rem, 3.85vw, 3.35rem);
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  color: var(--color-gold-highlight);
+  text-shadow: 0 0 28px rgba(230, 201, 142, 0.18);
+  white-space: nowrap;
+}
+
+/* Full-viewport thin golden horizontal sweep beam */
+.welcome-sweep-track {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.welcome-sweep-beam {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 185, 120, 0.14) 14%,
+    rgba(230, 201, 142, 0.85) 50%,
+    rgba(214, 185, 120, 0.14) 86%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(230, 201, 142, 0.35);
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  .welcome-sweep-track {
+    top: auto;
+    bottom: -0.75rem;
+    transform: translateX(-50%);
+  }
+}
+
+.welcome-cta-wrapper {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  min-height: 48px;
+}
+
+/* Tablet and Desktop (>= 768px): Strict side-by-side horizontal reveal to the RIGHT of "imagination." */
+@media (min-width: 768px) {
+  .welcome-lockup {
+    align-items: flex-start;
+    padding-inline: 1rem;
+  }
+
+  .welcome-greeting-line {
+    text-align: left;
+    margin-bottom: 0.5rem;
+  }
+
+  .welcome-reveal-row {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 1.15rem;
+  }
+
+  .welcome-inline-rule {
+    align-self: center;
+    width: clamp(2rem, 3.2vw, 3rem);
+    transform: translateY(2px);
+  }
+
+  .welcome-cta-wrapper {
+    align-self: center;
+    margin-top: 3.5rem;
+  }
+}
+
+/* Respect reduced motion immediately without hiding revealed phrase */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-memorable-mask {
+    clip-path: inset(0 0% 0 0);
+    -webkit-clip-path: inset(0 0% 0 0);
+  }
+}
